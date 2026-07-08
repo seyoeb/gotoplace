@@ -222,11 +222,21 @@ export default function KakaoMap({
         
         // 인포윈도우 안에 그려질 심플하고 깔끔한 한국어 HTML 마크업
         const contentHtml = `
-          <div style="padding:10px; min-width:180px; font-family:sans-serif; line-height:1.4;">
+          <div style="padding:10px; min-width:200px; font-family:sans-serif; line-height:1.4;">
             <span style="font-size:11px; color:#888; font-weight:normal;">${categoryName}</span>
             <h4 style="margin:2px 0 6px 0; font-size:14px; font-weight:bold; color:#1e293b;">${place.place_name}</h4>
             <p style="margin:0 0 8px 0; font-size:11px; color:#475569;">${place.road_address_name || place.address_name}</p>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            
+            <div style="margin:6px 0; padding-top:6px; border-top:1px solid #f1f5f9;">
+              <a href="https://app.catchtable.co.kr" target="_blank" rel="noopener noreferrer" onclick="window.handleCatchtableClick(event, decodeURIComponent('${encodeURIComponent(place.place_name)}'))" style="font-size:11px; font-weight:bold; color:#475569; text-decoration:none; display:inline-block; margin-bottom:2px;">
+                캐치테이블에서 찾기 ↗
+              </a>
+              <span style="font-size:9px; color:#94a3b8; display:block;">
+                가게 이름이 복사돼요
+              </span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #f1f5f9; padding-top:6px; margin-top:6px;">
               <span style="font-size:11px; font-weight:bold; color:#2563eb;">거리: ${place.distance}m</span>
               <a href="${place.place_url}" target="_blank" rel="noopener noreferrer" style="font-size:11px; font-weight:bold; color:#ffffff; background-color:#2563eb; padding:3px 8px; border-radius:4px; text-decoration:none;">길찾기</a>
             </div>

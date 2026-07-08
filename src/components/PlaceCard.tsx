@@ -1,6 +1,7 @@
 'use client';
 
 import { KakaoPlace } from './KakaoMap';
+import { handleCatchtableClick } from '@/utils/toast';
 
 interface PlaceCardProps {
   place: KakaoPlace;          // 식당 정보 데이터
@@ -73,7 +74,7 @@ export default function PlaceCard({
         {place.phone && <p className="text-slate-400 font-mono m-0">{place.phone}</p>}
       </div>
 
-      {/* 하단 푸터: 거리 표시 & 카카오맵 외부 링크 */}
+      {/* 하단 푸터: 거리 표시 & 캐치테이블 검색 & 카카오맵 외부 링크 */}
       <div className="flex justify-between items-center mt-1 border-t border-slate-100 pt-2 text-xs">
         <span className="font-semibold text-blue-600">
           {parseInt(place.distance, 10) >= 1000
@@ -81,18 +82,31 @@ export default function PlaceCard({
             : `${place.distance}m`}
         </span>
         
-        <a
-          href={place.place_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => {
-            e.stopPropagation(); // 카드 전체 클릭 방지
-            if (onDetailClick) onDetailClick(); // 링크 클릭 시 최근 본 맛집 등록
-          }}
-          className="text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-0.5 hover:underline"
-        >
-          카카오맵 보기 →
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href="https://app.catchtable.co.kr"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              handleCatchtableClick(e, place.place_name);
+            }}
+            className="text-slate-400 hover:text-slate-600 transition-colors py-1.5 px-2"
+          >
+            캐치테이블에서 찾기 ↗
+          </a>
+          <a
+            href={place.place_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.stopPropagation(); // 카드 전체 클릭 방지
+              if (onDetailClick) onDetailClick(); // 링크 클릭 시 최근 본 맛집 등록
+            }}
+            className="text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-0.5 hover:underline"
+          >
+            카카오맵 보기 →
+          </a>
+        </div>
       </div>
     </div>
   );
